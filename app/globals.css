@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #0E0E0E;
+  --color-charcoal-mid: #161616;
+  --color-charcoal-light: #1E1D1B;
+  --color-ember: #C8552A;
+  --color-ember-bright: #E06B3A;
+  --color-ember-deep: #8C3A1A;
+  --color-gold: #B8964A;
+  --color-gold-light: #D4AF6A;
+  --color-gold-pale: #F0DFA8;
+  --color-ash: #3A3530;
+  --color-ash-light: #6B6358;
+  --color-cream: #F5EED8;
+  --color-cream-muted: #D4C9A8;
+  --color-off-white: #FDFAF4;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #0E0E0E;
+  color: #F5EED8;
+  font-family: 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0E0E0E; }
+::-webkit-scrollbar-thumb { background: #3A3530; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #B8964A; }
+::selection { background: #C8552A; color: #FDFAF4; }
+
+/* ── HOVER UNDERLINE (used in Navbar nav links) ── */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #B8964A;
+  transition: width 0.3s ease;
+}
+.hover-underline:hover::after { width: 100%; }
+
+/* ── NO SCROLLBAR (used in menu category tabs) ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── SELECT DROPDOWN THEMING ── */
+select {
+  background-color: #0E0E0E;
+  color: #F5EED8;
+  border: 1px solid #3A3530;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.875rem;
+  padding: 0.875rem 2rem 0.875rem 1rem;
+  width: 100%;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+select:focus { border-color: #B8964A; }
+
+select option {
+  background-color: #161616;
+  color: #F5EED8;
+}
+
+select option:checked {
+  background-color: #C8552A;
+  color: #fff;
+}
